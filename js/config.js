@@ -25,8 +25,8 @@ window.APP_CONFIG = {
   // A plain file name ("videos/x.mp4") also works = play the whole file.
   clips: [
     { src: "videos/clip1.mp4", start: 0,    end: 28.5, waitUntil: 34.7 },
-    { src: "videos/clip1.mp4", start: 34.7, end: 39.8, waitUntil: 47.9 },
-    { src: "videos/clip1.mp4", start: 47.9 },
+    { src: "videos/clip1.mp4", start: 34.7, end: 39.8, waitUntil: 46.7 },
+    { src: "videos/clip1.mp4", start: 47.5 },
   ],
 
   // Sound that loops while he's silent, waiting for the next click.
