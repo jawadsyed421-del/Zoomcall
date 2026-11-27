@@ -1,0 +1,4 @@
+Put Ali Hemani's recorded class here as session.mp4 (H.264 MP4 works in every browser).
+
+Several parts? Name them e.g. part1.mp4, part2.mp4 and list them in js/config.js:
+  videos: ["videos/part1.mp4", "videos/part2.mp4"]

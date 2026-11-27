@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Meeting</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ============ 1. LANDING ============ -->
+<section id="screen-landing" class="screen light active">
+  <header class="site-header">
+    <div class="logo"><span class="logo-mark"><i class="ti ti-video"></i></span><span class="brand-name"></span></div>
+    <nav><a href="#" onclick="return false">Support</a><span class="lang">English <i class="ti ti-chevron-down"></i></span></nav>
+  </header>
+  <main class="landing-main">
+    <div class="landing-card">
+      <div class="landing-icon"><i class="ti ti-video"></i></div>
+      <h1 class="meeting-title"></h1>
+      <p class="muted">Meeting ID: <span class="meeting-id"></span></p>
+      <p class="host-live" id="host-live"><span class="live-dot"></span><span class="host-name"></span> has started this meeting</p>
+      <button id="btn-open" class="btn-primary btn-lg">Join Meeting</button>
+    </div>
+  </main>
+</section>
+
+<!-- ============ 2. LAUNCHING ============ -->
+<section id="screen-launch" class="screen light">
+  <header class="site-header">
+    <div class="logo"><span class="logo-mark"><i class="ti ti-video"></i></span><span class="brand-name"></span></div>
+  </header>
+  <main class="landing-main">
+    <div class="landing-card">
+      <div class="spinner"></div>
+      <h2>Launching meeting…</h2>
+      <p class="muted">Please wait while we connect you to <b class="meeting-title"></b></p>
+    </div>
+  </main>
+</section>
+
+<!-- ============ 3. LOBBY / CALL ============ -->
+<section id="screen-lobby" class="screen dark">
+  <div class="lobby-top"><div class="logo light-text"><span class="logo-mark"><i class="ti ti-video"></i></span><span class="brand-name"></span></div></div>
+  <div class="lobby-wrap">
+    <div class="preview">
+      <video id="preview-video" autoplay muted playsinline></video>
+      <div id="preview-off" class="preview-off"><div class="avatar-lg" id="preview-initials">You</div><p>Your camera is off</p></div>
+      <div class="preview-controls">
+        <button class="round-btn off" id="pv-mic" title="Unmute"><i class="ti ti-microphone-off"></i></button>
+        <button class="round-btn" id="pv-cam" title="Stop video"><i class="ti ti-video"></i></button>
+      </div>
+    </div>
+    <div class="lobby-side">
+      <h2 class="meeting-title"></h2>
+      <div class="host-card">
+        <div class="avatar-host"><span class="host-initials"></span><span class="online"></span></div>
+        <div><div class="host-name strong"></div><div class="muted small"><span class="host-title"></span> · In meeting now</div></div>
+      </div>
+      <label class="field-label" for="your-name">Your name</label>
+      <input id="your-name" type="text" placeholder="Enter your name" maxlength="40" />
+      <p id="name-error" class="field-error"></p>
+      <label class="check"><input type="checkbox" checked id="remember-name" /> Remember my name for future meetings</label>
+      <button id="btn-call" class="btn-call"><i class="ti ti-phone"></i> Call <span class="host-name"></span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. CONNECTING ============ -->
+<section id="screen-connecting" class="screen dark">
+  <video id="connect-cam" class="connect-cam" autoplay muted playsinline></video>
+  <div class="connecting">
+    <div class="ring-wrap"><div class="ring r1"></div><div class="ring r2"></div><div class="avatar-xl host-initials"></div></div>
+    <h2>Calling <span class="host-name"></span>…</h2>
+    <p class="muted" id="connect-status">Connecting to audio and video</p>
+    <button class="btn-cancel" id="btn-cancel-call"><i class="ti ti-phone-off"></i></button>
+  </div>
+</section>
+
+<!-- ============ 5. MEETING ============ -->
+<section id="screen-meeting" class="screen meeting">
+  <div class="mt-top">
+    <div class="mt-top-left">
+      <button class="icon-plain" id="btn-info" title="Meeting information"><i class="ti ti-shield-check-filled shield"></i></button>
+      <span class="rec" id="rec-badge"><span class="rec-dot"></span>Recording…</span>
+    </div>
+    <div class="mt-top-center"><span class="meeting-title"></span></div>
+    <div class="mt-top-right">
+      <span id="mt-timer" class="timer">00:00:00</span>
+      <button class="view-btn" id="btn-view"><i class="ti ti-layout-grid"></i> View</button>
+    </div>
+    <div class="popover" id="pop-info">
+      <div class="strong meeting-title"></div>
+      <table>
+        <tr><td>Meeting ID</td><td class="meeting-id"></td></tr>
+        <tr><td>Host</td><td class="host-name"></td></tr>
+        <tr><td>Encryption</td><td><i class="ti ti-shield-check-filled shield"></i> Enabled</td></tr>
+      </table>
+    </div>
+    <div class="popover right" id="pop-view">
+      <button data-act="speaker"><i class="ti ti-check"></i> Speaker</button>
+      <button data-act="fullscreen"><i class="ti ti-arrows-maximize"></i> Fullscreen</button>
+    </div>
+  </div>
+
+  <div class="mt-body">
+    <div class="stage">
+      <div class="thumb-strip">
+        <div class="tile self-tile" id="self-tile">
+          <video id="self-video" autoplay muted playsinline></video>
+          <div class="tile-off" id="self-off"><span id="self-name-big"></span></div>
+          <div class="name-tag"><i class="ti ti-microphone-off mic-off" id="self-mic-icon"></i><span id="self-name"></span></div>
+          <div class="reaction-float" id="reaction-float"></div>
+        </div>
+      </div>
+      <div class="speaker-tile" id="speaker-tile">
+        <video class="hv" id="hv-idle" playsinline loop muted preload="auto"></video>
+        <video class="hv" id="hv-a" playsinline preload="auto"></video>
+        <video class="hv" id="hv-b" playsinline preload="auto"></video>
+        <div class="clip-counter" id="clip-counter"></div>
+        <div class="tile-off" id="host-off"><span class="host-name"></span></div>
+        <div class="name-tag"><i class="ti ti-microphone"></i><span class="host-name"></span></div>
+        <div class="host-reconnect" id="host-reconnect"><div class="spinner small"></div>Your internet connection is unstable</div>
+      </div>
+    </div>
+
+    <aside class="panel" id="panel-participants">
+      <div class="panel-head"><span>Participants (<span id="pcount"></span>)</span><button class="icon-plain" data-close="participants"><i class="ti ti-x"></i></button></div>
+      <div class="panel-search"><i class="ti ti-search"></i><input type="text" placeholder="Search" id="p-search" /></div>
+      <ul class="plist" id="plist"></ul>
+      <div class="panel-foot"><button class="btn-dark">Invite</button><button class="btn-dark" id="btn-raise">Raise hand</button></div>
+    </aside>
+
+    <aside class="panel" id="panel-chat">
+      <div class="panel-head"><span>Meeting chat</span><button class="icon-plain" data-close="chat"><i class="ti ti-x"></i></button></div>
+      <div class="chat-list" id="chat-list"></div>
+      <div class="chat-input">
+        <div class="to">To: <span class="to-pill">Everyone <i class="ti ti-chevron-down"></i></span></div>
+        <div class="chat-row"><textarea id="chat-text" rows="2" placeholder="Type message here…"></textarea><button class="icon-plain send" id="chat-send" title="Send"><i class="ti ti-send"></i></button></div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="toolbar">
+    <div class="tb-group">
+      <div class="tb-split">
+        <button class="tb-btn" id="tb-mic"><i class="ti ti-microphone-off red"></i><span>Unmute</span></button>
+        <button class="tb-caret"><i class="ti ti-chevron-up"></i></button>
+      </div>
+      <div class="tb-split">
+        <button class="tb-btn" id="tb-cam"><i class="ti ti-video"></i><span>Stop Video</span></button>
+        <button class="tb-caret"><i class="ti ti-chevron-up"></i></button>
+      </div>
+    </div>
+    <div class="tb-group center">
+      <button class="tb-btn" id="tb-participants"><span class="tb-icon"><i class="ti ti-users"></i><span class="count-badge" id="tb-pcount"></span></span><span>Participants</span></button>
+      <button class="tb-btn" id="tb-chat"><span class="tb-icon"><i class="ti ti-message"></i><span class="dot-badge" id="chat-badge"></span></span><span>Chat</span></button>
+      <div class="tb-rel">
+        <button class="tb-btn" id="tb-react"><i class="ti ti-mood-smile"></i><span>React</span></button>
+        <div class="popover up" id="pop-react">
+          <div class="emoji-row">
+            <button>👏</button><button>👍</button><button>❤️</button><button>😂</button><button>😮</button><button>🎉</button>
+          </div>
+          <button class="raise" id="react-raise">✋ Raise Hand</button>
+        </div>
+      </div>
+      <button class="tb-btn" id="tb-share"><i class="ti ti-square-arrow-up share-ic"></i><span>Share</span></button>
+      <button class="tb-btn" id="tb-ai"><i class="ti ti-sparkles"></i><span>AI Companion</span></button>
+      <div class="tb-rel">
+        <button class="tb-btn" id="tb-more"><i class="ti ti-dots"></i><span>More</span></button>
+        <div class="popover up" id="pop-more">
+          <button data-act="fullscreen"><i class="ti ti-arrows-maximize"></i> Enter full screen</button>
+          <button data-act="captions"><i class="ti ti-badge-cc"></i> Show captions</button>
+          <button data-act="settings"><i class="ti ti-settings"></i> Settings</button>
+        </div>
+      </div>
+    </div>
+    <div class="tb-group right">
+      <div class="tb-rel">
+        <button class="leave-btn" id="tb-leave">Leave</button>
+        <div class="popover up right" id="pop-leave">
+          <button class="leave-confirm" id="leave-confirm">Leave Meeting</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <div class="modal-back" id="modal-ended">
+    <div class="modal">
+      <p>This meeting has been ended by host</p>
+      <button class="btn-primary" id="ended-ok">OK</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. LEFT ============ -->
+<section id="screen-left" class="screen light">
+  <header class="site-header">
+    <div class="logo"><span class="logo-mark"><i class="ti ti-video"></i></span><span class="brand-name"></span></div>
+  </header>
+  <main class="landing-main">
+    <div class="landing-card">
+      <h2 id="left-title">You have left the meeting</h2>
+      <p class="muted meeting-title"></p>
+      <div class="rate"><p>How was your audio and video?</p><button class="thumb"><i class="ti ti-thumb-up"></i></button><button class="thumb"><i class="ti ti-thumb-down"></i></button></div>
+      <button class="btn-primary btn-lg" id="btn-rejoin">Rejoin</button>
+    </div>
+  </main>
+</section>
+
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
