@@ -85,7 +85,8 @@
   $("#btn-open").addEventListener("click", openMeeting);
 
   const nameInput = $("#your-name");
-  nameInput.value = store.get("mt_name") || C.yourName || "";
+  const savedName = store.get("mt_name");
+  nameInput.value = (savedName && savedName !== "TEDx Stage" ? savedName : "") || C.yourName || "";
   const syncInitials = () => ($("#preview-initials").textContent = initials(nameInput.value) || "You");
   nameInput.addEventListener("input", () => { $("#name-error").textContent = ""; syncInitials(); });
   $("#pv-cam").addEventListener("click", toggleCam);
@@ -251,7 +252,8 @@
     if (e.target !== current || waiting) return;
     waiting = true;
     if (C.idleClip) { vIdle.currentTime = 0; vIdle.play().then(() => reveal(vIdle)).catch(() => {}); }
-    if (clipIdx < CLIPS.length - 1) startThinking();           // else: holds his last frame
+    if (clipIdx < CLIPS.length - 1) startThinking();
+    else if (C.endCallAfterLastClip) setTimeout(hostEndsCall, 800);   // last part done: "call ended" pop-up
   }
   vA.addEventListener("ended", onClipEnded);
   vB.addEventListener("ended", onClipEnded);

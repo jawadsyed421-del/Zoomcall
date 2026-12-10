@@ -14,7 +14,7 @@ window.APP_CONFIG = {
   hostTitle: "Host",
 
   // Name on your own camera tile (the stage laptop). Pre-filled in the lobby.
-  yourName: "TEDx Stage",
+  yourName: "Participant",
 
   // ---- What he says, in order ----
   // Each press of "next" on the clicker plays the next part.
